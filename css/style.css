@@ -1,0 +1,1196 @@
+/* ================================================================
+   FORGE PERFORMANCE — style.css
+   Mobile-first: base styles target mobile, then min-width 768px
+   (tablet) and 1024px (desktop) layers are added on top.
+   ================================================================ */
+
+
+/* ----------------------------------------------------------------
+   1. DESIGN TOKENS
+   All brand colours and spacing values live here as custom
+   properties so any change propagates across the whole site.
+   ---------------------------------------------------------------- */
+:root {
+  /* Brand colours */
+  --charcoal:      #1A1A1A;   /* primary background */
+  --charcoal-dark: #0E0E0E;   /* nav, footer, card backgrounds */
+  --off-white:     #F5F4F2;   /* primary text on dark, light section bg */
+  --accent-orange: #D4572A;   /* CTAs, active states, highlights */
+  --gray-mid:      #8A8A8A;   /* secondary / muted text */
+
+  /* Spacing — 8 px base unit: 8 / 16 / 24 / 32 / 48 / 64 / 96 */
+  --space-1:  8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-12: 96px;
+}
+
+
+/* ----------------------------------------------------------------
+   2. RESET / BASE
+   ---------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  background-color: var(--charcoal);
+  color: var(--off-white);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+
+/* ----------------------------------------------------------------
+   3. TYPOGRAPHY
+   Headings use Archivo Black — bold, uppercase, tight tracking.
+   Body uses Inter with multiple weights.
+   clamp() lets font size scale fluidly between breakpoints
+   without needing many @media overrides.
+   ---------------------------------------------------------------- */
+h1, h2, h3, h4 {
+  font-family: 'Archivo Black', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+
+h1 { font-size: clamp(2.25rem, 6vw, 4.5rem); }
+h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); }
+h3 { font-size: clamp(1.125rem, 3vw, 1.625rem); }
+h4 { font-size: 1rem; }
+
+p {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+
+/* ----------------------------------------------------------------
+   4. BUTTONS
+   Sharp 4 px border-radius is a deliberate design choice —
+   it reads confident and functional, contrasting softer curves
+   found on more lifestyle-focused sites.
+   ---------------------------------------------------------------- */
+.btn {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--accent-orange);
+  color: var(--off-white);
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 4px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: scale(1.03);
+  background-color: #bf4d25;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 3px;
+  transform: scale(1.03);
+}
+
+/* Inverted button variant — used on the accent-orange CTA band */
+.btn-inverted {
+  background-color: var(--off-white);
+  color: var(--accent-orange);
+}
+
+.btn-inverted:hover {
+  background-color: #e8e7e5;
+}
+
+
+/* ----------------------------------------------------------------
+   5. LAYOUT HELPERS
+   ---------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: var(--space-3);
+}
+
+.section-pad {
+  padding-block: var(--space-8);
+}
+
+/* Underline-style text link used alongside primary buttons */
+.text-link {
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--off-white);
+  border-bottom: 1px solid var(--accent-orange);
+  padding-bottom: 1px;
+  transition: color 0.2s ease;
+}
+
+.text-link:hover {
+  color: var(--accent-orange);
+}
+
+.text-link:focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 3px;
+}
+
+
+/* ----------------------------------------------------------------
+   6. SITE HEADER & NAV
+   The <header> is position: sticky so it follows the user while
+   scrolling. z-index 100 keeps it above page content.
+   ---------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--charcoal-dark);
+  border-bottom: 1px solid #1f1f1f;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-3);
+  max-width: 1120px;
+  margin-inline: auto;
+  position: relative; /* needed so .nav-links absolute child positions from here */
+}
+
+.nav-logo {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 1rem;
+  color: var(--off-white);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  flex-shrink: 0;
+}
+
+.nav-logo:focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 3px;
+}
+
+/* ---- Hamburger button — visible on mobile only ---- */
+.nav-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  /* z-index above the mobile dropdown */
+  position: relative;
+  z-index: 1;
+}
+
+.nav-toggle:focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 6px;
+  border-radius: 2px;
+}
+
+.hamburger-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--off-white);
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* ---- Nav links — hidden on mobile, shown by .nav-open class ----
+   JavaScript adds/removes .nav-open on .site-nav when the
+   hamburger button is clicked. See js/main.js for the toggle logic.
+   The dropdown appears below the sticky header using absolute
+   positioning anchored to .nav-inner.
+   ---- */
+.nav-links {
+  display: none;               /* hidden by default on mobile */
+  flex-direction: column;
+  position: absolute;
+  top: calc(100% + var(--space-2) + 1px); /* below nav-inner + border */
+  left: 0;
+  right: 0;
+  background-color: var(--charcoal-dark);
+  padding: var(--space-1) var(--space-3) var(--space-3);
+  border-bottom: 1px solid #2a2a2a;
+}
+
+/* JS adds .nav-open to <header class="site-header"> */
+.site-header.nav-open .nav-links {
+  display: flex;
+}
+
+.nav-links a {
+  display: block;
+  padding: 14px 0;
+  font-weight: 500;
+  font-size: 0.95rem;
+  border-bottom: 1px solid #2a2a2a;
+  transition: color 0.2s ease;
+}
+
+.nav-links li:last-child a {
+  border-bottom: none;
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  color: var(--accent-orange);
+}
+
+.nav-links a:focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ---- Tablet & desktop: inline links, no hamburger ---- */
+@media (min-width: 768px) {
+  .nav-toggle {
+    display: none;
+  }
+
+  /* !important overrides any JS-toggled display: none on smaller screens
+     that may linger when the viewport is resized */
+  .nav-links {
+    display: flex !important;
+    flex-direction: row;
+    position: static;
+    gap: var(--space-4);
+    padding: 0;
+    border: none;
+    background: transparent;
+  }
+
+  .nav-links a {
+    padding: 0;
+    border: none;
+    font-size: 0.875rem;
+  }
+}
+
+
+/* ----------------------------------------------------------------
+   7. SITE FOOTER
+   ---------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--charcoal-dark);
+  border-top: 1px solid #2a2a2a;
+  padding: var(--space-8) var(--space-3);
+}
+
+.footer-inner {
+  max-width: 1120px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .footer-inner {
+    grid-template-columns: 1fr auto 1fr;
+    align-items: start;
+  }
+
+  .footer-legal {
+    text-align: right;
+  }
+}
+
+.footer-name {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--off-white);
+  margin-bottom: var(--space-2);
+}
+
+.footer-brand p {
+  color: var(--gray-mid);
+  font-size: 0.875rem;
+  line-height: 1.9;
+}
+
+.footer-brand a {
+  color: var(--gray-mid);
+  transition: color 0.2s ease;
+}
+
+.footer-brand a:hover {
+  color: var(--accent-orange);
+}
+
+.footer-brand a:focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 2px;
+}
+
+.footer-social {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.footer-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #2a2a2a;
+  border-radius: 4px;
+  color: var(--gray-mid);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.footer-social a:hover {
+  color: var(--accent-orange);
+  border-color: var(--accent-orange);
+}
+
+.footer-social a:focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.footer-legal p {
+  font-size: 0.8rem;
+  color: var(--gray-mid);
+  line-height: 2;
+}
+
+.footer-credit {
+  color: var(--accent-orange) !important;
+  font-weight: 600;
+}
+
+
+/* ----------------------------------------------------------------
+   8. REVEAL ANIMATION — INITIAL STATE
+   Elements with class="reveal" start invisible and shifted down.
+   js/main.js uses Motion's inView() to animate them into place
+   once they scroll into the viewport.
+   The initial state is set by JavaScript (not here in CSS) so
+   that if JS or the CDN fails to load, all content remains visible.
+   ---------------------------------------------------------------- */
+/* .reveal initial state intentionally set in main.js */
+
+
+/* ----------------------------------------------------------------
+   9. PAGE HEADER (inner pages)
+   A compact banner used as the <h1> area on Programs, Results,
+   About, and Contact pages.
+   ---------------------------------------------------------------- */
+.page-header {
+  background-color: var(--charcoal-dark);
+  padding: var(--space-8) var(--space-3) var(--space-6);
+  border-bottom: 1px solid #2a2a2a;
+  text-align: center;
+}
+
+.page-header h1 {
+  margin-bottom: var(--space-2);
+}
+
+.page-header p {
+  color: var(--gray-mid);
+  max-width: 540px;
+  margin-inline: auto;
+  font-size: 1.0625rem;
+}
+
+
+/* ----------------------------------------------------------------
+   10. HOME — HERO
+   min-height: 100vh fills the viewport. The background radial
+   gradient adds subtle depth without needing an image.
+   ---------------------------------------------------------------- */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background-color: var(--charcoal);
+  background-image: radial-gradient(ellipse at 75% 50%, #252525 0%, var(--charcoal) 65%);
+  padding: var(--space-8) var(--space-3);
+}
+
+.hero-inner {
+  max-width: 700px;
+}
+
+.hero-tagline {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--accent-orange);
+  margin-bottom: var(--space-3);
+  font-weight: 600;
+}
+
+.hero h1 {
+  margin-bottom: var(--space-3);
+}
+
+.hero-sub {
+  font-size: 1.125rem;
+  color: var(--gray-mid);
+  max-width: 520px;
+  margin-bottom: var(--space-6);
+  line-height: 1.75;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+
+/* ----------------------------------------------------------------
+   11. HOME — THREE PILLARS
+   Light section to create visual rhythm between dark hero and
+   the dark programs teaser.
+   ---------------------------------------------------------------- */
+.pillars {
+  background-color: var(--off-white);
+  color: var(--charcoal);
+}
+
+.pillars h2 {
+  color: var(--charcoal);
+  margin-bottom: var(--space-8);
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .pillars-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+  }
+}
+
+.pillar {
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-3);
+  border-left: 3px solid var(--accent-orange);
+}
+
+.pillar h3 {
+  color: var(--charcoal);
+  margin-bottom: var(--space-2);
+}
+
+.pillar p {
+  color: #444;
+  font-size: 0.9375rem;
+}
+
+
+/* ----------------------------------------------------------------
+   12. HOME — PROGRAMS TEASER
+   ---------------------------------------------------------------- */
+.programs-teaser {
+  text-align: center;
+}
+
+.programs-teaser h2 {
+  margin-bottom: var(--space-4);
+}
+
+.programs-teaser p {
+  color: var(--gray-mid);
+  max-width: 560px;
+  margin-inline: auto;
+  margin-bottom: var(--space-6);
+}
+
+
+/* ----------------------------------------------------------------
+   13. HOME — RESULTS TEASER / MINI TESTIMONIALS
+   ---------------------------------------------------------------- */
+.results-teaser {
+  background-color: var(--off-white);
+  color: var(--charcoal);
+  padding: var(--space-8) var(--space-3);
+  text-align: center;
+}
+
+.results-teaser h2 {
+  color: var(--charcoal);
+  margin-bottom: var(--space-6);
+}
+
+.testimonials-mini {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  text-align: left;
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .testimonials-mini {
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: var(--space-6);
+  }
+}
+
+.testimonial-mini-card {
+  background: var(--charcoal);
+  color: var(--off-white);
+  padding: var(--space-4);
+  border-radius: 4px;
+  border: 1px solid #2a2a2a;
+}
+
+.testimonial-mini-card blockquote {
+  font-size: 1rem;
+  font-style: italic;
+  margin-bottom: var(--space-2);
+  border-left: 3px solid var(--accent-orange);
+  padding-left: var(--space-2);
+  line-height: 1.65;
+}
+
+.testimonial-mini-card cite {
+  font-size: 0.8rem;
+  color: var(--gray-mid);
+  font-style: normal;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+
+/* ----------------------------------------------------------------
+   14. HOME — FINAL CTA BAND
+   The orange background makes this section pop before the footer.
+   ---------------------------------------------------------------- */
+.cta-band {
+  background-color: var(--accent-orange);
+  padding: var(--space-8) var(--space-3);
+  text-align: center;
+}
+
+.cta-band h2 {
+  color: var(--off-white);
+  margin-bottom: var(--space-4);
+}
+
+
+/* ----------------------------------------------------------------
+   15. PROGRAMS PAGE — PRICING CARDS
+   Cards stack vertically on mobile, three-across on 768px+.
+   The featured card (1:1 Coaching) has an orange border and is
+   very slightly scaled up to draw the eye.
+   ---------------------------------------------------------------- */
+.pricing-section {
+  padding: var(--space-8) var(--space-3);
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .pricing-grid {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+  }
+}
+
+.pricing-card {
+  background-color: var(--charcoal-dark);
+  border: 1px solid #2a2a2a;
+  border-radius: 4px;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.pricing-card.featured {
+  border-color: var(--accent-orange);
+  border-width: 2px;
+}
+
+@media (min-width: 768px) {
+  .pricing-card.featured {
+    transform: scale(1.035);
+    /* Pull the card up slightly so it feels lifted */
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.pricing-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--off-white);
+  background-color: var(--accent-orange);
+  padding: 3px 8px;
+  border-radius: 2px;
+  font-weight: 700;
+  align-self: flex-start;
+}
+
+.pricing-card h3 {
+  margin-bottom: 0;
+}
+
+.pricing-price {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 2.25rem;
+  color: var(--off-white);
+  line-height: 1;
+}
+
+.pricing-price-unit {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  color: var(--gray-mid);
+  font-weight: 400;
+  margin-left: 2px;
+}
+
+.pricing-desc {
+  color: var(--gray-mid);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.pricing-includes-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--gray-mid);
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+}
+
+.pricing-card ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pricing-card ul li {
+  font-size: 0.9rem;
+  color: var(--off-white);
+  padding-left: var(--space-3);
+  position: relative;
+  line-height: 1.5;
+}
+
+.pricing-card ul li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent-orange);
+}
+
+.pricing-card .btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+
+/* ----------------------------------------------------------------
+   16. PROGRAMS PAGE — FAQ
+   Uses native <details>/<summary> HTML — no JavaScript needed.
+   The browser handles open/close state. The + / − is toggled with
+   CSS using the [open] attribute selector on <details>.
+   ---------------------------------------------------------------- */
+.faq-section {
+  background-color: var(--off-white);
+  color: var(--charcoal);
+  padding: var(--space-8) var(--space-3);
+}
+
+.faq-section h2 {
+  text-align: center;
+  margin-bottom: var(--space-6);
+  color: var(--charcoal);
+}
+
+.faq-list {
+  max-width: 720px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+details {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  transition: border-color 0.2s ease;
+}
+
+details[open] {
+  border-color: var(--accent-orange);
+}
+
+summary {
+  padding: var(--space-2) var(--space-3);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  /* Remove the default browser triangle */
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--charcoal);
+  user-select: none;
+}
+
+/* Hide WebKit's default disclosure arrow */
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The +/− indicator */
+summary::after {
+  content: '+';
+  font-size: 1.375rem;
+  line-height: 1;
+  color: var(--accent-orange);
+  flex-shrink: 0;
+  font-weight: 300;
+}
+
+details[open] summary::after {
+  content: '−';
+}
+
+summary:focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.faq-answer {
+  padding: 0 var(--space-3) var(--space-3);
+  font-size: 0.9375rem;
+  color: #555;
+  line-height: 1.75;
+  border-top: 1px solid #eee;
+  margin-top: -1px;
+  padding-top: var(--space-2);
+}
+
+
+/* ----------------------------------------------------------------
+   17. RESULTS PAGE — STATS BAND
+   ---------------------------------------------------------------- */
+.stats-band {
+  background-color: var(--charcoal-dark);
+  padding: var(--space-8) var(--space-3);
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.stats-grid {
+  max-width: 800px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+
+  .stat-item:not(:last-child) {
+    border-right: 1px solid #2a2a2a;
+  }
+}
+
+.stat-number {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  color: var(--accent-orange);
+  line-height: 1;
+  margin-bottom: var(--space-1);
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--gray-mid);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+}
+
+
+/* ----------------------------------------------------------------
+   18. RESULTS PAGE — TESTIMONIAL CARDS
+   ---------------------------------------------------------------- */
+.testimonials-section {
+  padding: var(--space-8) var(--space-3);
+}
+
+.testimonials-section h2 {
+  text-align: center;
+  margin-bottom: var(--space-6);
+}
+
+.testimonials-grid {
+  max-width: 1120px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .testimonials-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .testimonials-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.testimonial-card {
+  background-color: var(--charcoal-dark);
+  border: 1px solid #2a2a2a;
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Gradient placeholder for client photo.
+   This uses CSS gradients in place of a real <img> tag.
+   When a client provides a real photo, swap this div for
+   <img src="..." alt="[Client name]"> and remove the class.
+   A fixed height is set here so no layout shift occurs on load. */
+.photo-placeholder {
+  width: 100%;
+  height: 220px;
+  background: linear-gradient(
+    135deg,
+    var(--charcoal) 0%,
+    #2a1a12 55%,
+    var(--accent-orange) 100%
+  );
+  flex-shrink: 0;
+}
+
+.testimonial-body {
+  padding: var(--space-3);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.testimonial-body blockquote {
+  font-size: 0.9375rem;
+  font-style: italic;
+  color: var(--off-white);
+  border-left: 3px solid var(--accent-orange);
+  padding-left: var(--space-2);
+  line-height: 1.65;
+}
+
+.testimonial-cite {
+  font-size: 0.775rem;
+  color: var(--gray-mid);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: auto;
+}
+
+
+/* ----------------------------------------------------------------
+   19. ABOUT PAGE
+   ---------------------------------------------------------------- */
+.about-section {
+  padding: var(--space-8) var(--space-3);
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .about-grid {
+    grid-template-columns: 320px 1fr;
+    align-items: start;
+    gap: var(--space-8);
+  }
+}
+
+/* Gradient placeholder for coach headshot.
+   aspect-ratio: 3/4 reserves the exact space the image will
+   occupy, preventing layout shift when a real photo is added. */
+.coach-photo-placeholder {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: linear-gradient(
+    160deg,
+    var(--charcoal-dark) 0%,
+    #2a1a12 60%,
+    var(--accent-orange) 100%
+  );
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.about-bio h2 {
+  margin-bottom: var(--space-3);
+}
+
+.qualifications {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+}
+
+.qual-tag {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--accent-orange);
+  border: 1px solid var(--accent-orange);
+  padding: 4px 10px;
+  border-radius: 2px;
+  font-weight: 700;
+}
+
+.about-bio p {
+  color: var(--gray-mid);
+  margin-bottom: var(--space-3);
+  font-size: 0.9375rem;
+}
+
+.about-bio p:last-child {
+  margin-bottom: 0;
+}
+
+.why-forge {
+  background-color: var(--off-white);
+  color: var(--charcoal);
+  padding: var(--space-8) var(--space-3);
+}
+
+.why-forge-inner {
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.why-forge h2 {
+  color: var(--charcoal);
+  margin-bottom: var(--space-4);
+}
+
+.why-forge p {
+  color: #444;
+  font-size: 0.9375rem;
+  margin-bottom: var(--space-3);
+}
+
+.why-forge p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* ----------------------------------------------------------------
+   20. CONTACT PAGE
+   ---------------------------------------------------------------- */
+.contact-section {
+  padding: var(--space-8) var(--space-3);
+  max-width: 1120px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+}
+
+@media (min-width: 768px) {
+  .contact-section {
+    grid-template-columns: 1fr 300px;
+    align-items: start;
+  }
+}
+
+.contact-form h2 {
+  margin-bottom: var(--space-6);
+}
+
+/* Each label + input pair is grouped in a .form-group */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: var(--space-3);
+}
+
+.form-group label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.75px;
+  font-weight: 600;
+  color: var(--gray-mid);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background-color: var(--charcoal-dark);
+  border: 1px solid #2a2a2a;
+  border-radius: 4px;
+  padding: 12px var(--space-2);
+  color: var(--off-white);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9375rem;
+  transition: border-color 0.2s ease;
+  width: 100%;
+  /* Prevent iOS from auto-zooming on focus (font-size must be ≥16px on input) */
+  -webkit-appearance: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent-orange);
+  box-shadow: 0 0 0 3px rgba(212, 87, 42, 0.15);
+}
+
+.form-group select {
+  cursor: pointer;
+  /* Custom select arrow in off-white */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238A8A8A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+
+.form-group select option {
+  background-color: var(--charcoal-dark);
+}
+
+.form-group textarea {
+  min-height: 140px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.form-submit-row {
+  margin-top: var(--space-1);
+}
+
+/* Sidebar contact info */
+.contact-info {
+  border-top: 3px solid var(--accent-orange);
+  padding-top: var(--space-4);
+}
+
+.contact-info h3 {
+  margin-bottom: var(--space-4);
+}
+
+.contact-detail {
+  margin-bottom: var(--space-4);
+}
+
+.contact-detail-label {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent-orange);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.contact-detail a,
+.contact-detail p {
+  color: var(--gray-mid);
+  font-size: 0.9375rem;
+  transition: color 0.2s ease;
+}
+
+.contact-detail a:hover {
+  color: var(--off-white);
+}
+
+.contact-detail a:focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 2px;
+}

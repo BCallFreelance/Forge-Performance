@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Forge Performance — Book a Free Consultation in Ellesmere Port</title>
+  <meta name="description" content="Get in touch with Forge Performance. Book a free consultation with Coach Ryan Walsh, enquire about 1:1 coaching, small group sessions, or online coaching.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="importmap">{"imports":{"motion":"https://cdn.jsdelivr.net/npm/motion@latest/+esm"}}</script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav aria-label="Main navigation">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">FORGE PERFORMANCE</a>
+        <button class="nav-toggle"
+                aria-expanded="false"
+                aria-controls="nav-links"
+                aria-label="Toggle navigation menu">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+        <ul class="nav-links" id="nav-links" role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="programs.html">Programs</a></li>
+          <li><a href="results.html">Results</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <div class="page-header">
+      <div class="container">
+        <h1 class="reveal">Get in Touch</h1>
+        <p class="reveal">Fill in the form below and Ryan will get back to you within 24 hours to arrange a free 20-minute consultation.</p>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         CONTACT SECTION
+         Two-column layout: form on the left, contact info sidebar
+         on the right. Stacks vertically on mobile.
+         ============================================================ -->
+    <section class="contact-section" aria-label="Contact form and details">
+
+      <!-- FORM -->
+      <div class="contact-form reveal">
+        <h2>Send a message</h2>
+
+        <!-- Formspree handles the POST request and forwards to email.
+             TODO: Replace YOUR_FORM_ID with a real Formspree endpoint
+             if this becomes a live client site (formspree.io/f/xxxxxxxx). -->
+        <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+
+          <!-- Name -->
+          <div class="form-group">
+            <!-- for="name" links this label to the input with id="name",
+                 so clicking the label focuses the field (accessibility) -->
+            <label for="name">Full Name <span aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              autocomplete="name"
+              required
+              aria-required="true"
+              placeholder="e.g. Sarah Johnson"
+            >
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">Email Address <span aria-hidden="true">*</span></label>
+            <!-- type="email" triggers the correct keyboard on mobile
+                 and provides built-in browser format validation -->
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              required
+              aria-required="true"
+              placeholder="e.g. sarah@example.com"
+            >
+          </div>
+
+          <!-- Phone (optional) -->
+          <div class="form-group">
+            <label for="phone">Phone Number <span style="color: var(--gray-mid); font-weight: 400; text-transform: none; letter-spacing: 0;">(optional)</span></label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              autocomplete="tel"
+              placeholder="e.g. 07700 900000"
+            >
+          </div>
+
+          <!-- Programme interest -->
+          <div class="form-group">
+            <label for="programme">Interested in <span aria-hidden="true">*</span></label>
+            <select id="programme" name="programme" required aria-required="true">
+              <option value="" disabled selected>Select a programme…</option>
+              <option value="1-1-coaching">1:1 Coaching</option>
+              <option value="small-group">Small Group</option>
+              <option value="online-coaching">Online Coaching</option>
+              <option value="not-sure">Not sure yet</option>
+            </select>
+          </div>
+
+          <!-- Message / Goals -->
+          <div class="form-group">
+            <label for="message">Your Goals &amp; Message <span aria-hidden="true">*</span></label>
+            <textarea
+              id="message"
+              name="message"
+              required
+              aria-required="true"
+              placeholder="Tell Ryan a bit about where you're at and what you're looking to achieve…"
+            ></textarea>
+          </div>
+
+          <div class="form-submit-row">
+            <button type="submit" class="btn">Send Message</button>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- SIDEBAR CONTACT INFO -->
+      <aside class="contact-info reveal" aria-label="Direct contact information">
+        <h3>Direct contact</h3>
+
+        <div class="contact-detail">
+          <span class="contact-detail-label">Phone</span>
+          <a href="tel:07000000000">07000 000000</a>
+        </div>
+
+        <div class="contact-detail">
+          <span class="contact-detail-label">Email</span>
+          <a href="mailto:hello@forgeperformance.co.uk">hello@forgeperformance.co.uk</a>
+        </div>
+
+        <div class="contact-detail">
+          <span class="contact-detail-label">Instagram</span>
+          <a href="#" aria-label="Forge Performance on Instagram">@forgeperformance</a>
+        </div>
+
+        <div class="contact-detail">
+          <span class="contact-detail-label">Location</span>
+          <p>Private training facility,<br>Ellesmere Port,<br>Cheshire</p>
+        </div>
+
+        <div class="contact-detail">
+          <span class="contact-detail-label">Response time</span>
+          <p>Within 24 hours</p>
+        </div>
+      </aside>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <p class="footer-name">Forge Performance</p>
+        <p><a href="tel:07000000000">07000 000000</a></p>
+        <p><a href="mailto:hello@forgeperformance.co.uk">hello@forgeperformance.co.uk</a></p>
+      </div>
+      <div class="footer-social">
+        <a href="#" aria-label="Forge Performance on Instagram">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+               viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+               aria-hidden="true" focusable="false">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a href="#" aria-label="Forge Performance on Facebook">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+               viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+               aria-hidden="true" focusable="false">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+          </svg>
+        </a>
+      </div>
+      <div class="footer-legal">
+        <p>&copy; 2026 Forge Performance. All rights reserved.</p>
+        <p class="footer-credit">Site by BCallFreelance</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+
+</body>
+</html>
