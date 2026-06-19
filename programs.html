@@ -44,6 +44,7 @@
         <h1 class="reveal">Programs &amp; Pricing</h1>
         <p class="reveal">Three ways to train with Coach Ryan. Same quality of coaching, whatever fits your schedule and budget.</p>
       </div>
+      <span class="page-deco" aria-hidden="true">02</span>
     </div>
 
     <!-- ============================================================
@@ -54,7 +55,7 @@
          ============================================================ -->
     <section class="pricing-section" aria-labelledby="pricing-heading">
       <div class="container">
-        <h2 id="pricing-heading" class="reveal" style="text-align:center; margin-bottom: var(--space-8);">Choose your programme</h2>
+        <h2 id="pricing-heading" class="reveal">Choose your programme</h2>
       </div>
 
       <div class="pricing-grid">
@@ -131,55 +132,73 @@
          into HTML. The CSS [open] attribute selector handles the
          visual +/− toggle and the orange border.
          ============================================================ -->
+    <!-- ============================================================
+         FAQ — two-column layout at 768px+.
+         .faq-intro (heading + supporting line) sits in the narrower
+         left column; the accordion list occupies the wider right column.
+         At mobile widths .faq-layout is a single column so they stack
+         naturally: intro above, list below.
+         The <details>/<summary> accordion behaviour is unchanged — the
+         browser handles open/close state natively, no JS needed.
+         ============================================================ -->
+    <!-- Diagonal seam: charcoal pricing section → off-white FAQ -->
+    <div class="angle-divider" style="background: var(--charcoal); --divider-below-color: var(--off-white);" aria-hidden="true"></div>
+
     <section class="faq-section" aria-labelledby="faq-heading">
       <div class="container">
-        <h2 id="faq-heading" class="reveal">Frequently asked questions</h2>
+        <div class="faq-layout">
 
-        <div class="faq-list" role="list">
+          <div class="faq-intro">
+            <h2 id="faq-heading" class="reveal">Frequently asked questions</h2>
+            <p class="reveal">Still deciding which programme fits? Here's what people usually ask first.</p>
+          </div>
 
-          <details role="listitem">
-            <summary>Do I need gym experience to get started?</summary>
-            <div class="faq-answer">
-              Not at all. Sessions are designed to meet you where you are. Before we begin,
-              Coach Ryan will run a brief movement assessment to understand your current
-              strength levels, injury history, and goals — and build your programme from there.
-              Complete beginners are welcome.
-            </div>
-          </details>
+          <div class="faq-list" role="list">
 
-          <details role="listitem">
-            <summary>Where do sessions take place?</summary>
-            <div class="faq-answer">
-              1:1 and small group sessions are held at a private training facility in
-              Ellesmere Port — exact address provided on booking. Online coaching is fully
-              remote: you train at a gym of your choice and send video check-ins via the
-              coaching app.
-            </div>
-          </details>
+            <details role="listitem">
+              <summary>Do I need gym experience to get started?</summary>
+              <div class="faq-answer">
+                Not at all. Sessions are designed to meet you where you are. Before we begin,
+                Coach Ryan will run a brief movement assessment to understand your current
+                strength levels, injury history, and goals — and build your programme from there.
+                Complete beginners are welcome.
+              </div>
+            </details>
 
-          <details role="listitem">
-            <summary>Can I pause my online coaching?</summary>
-            <div class="faq-answer">
-              Yes. You can pause your online coaching subscription for up to 4 weeks per
-              year with 7 days' notice — useful for holidays or busy periods at work.
-              Pausing stops your next billing cycle; your programme picks up exactly where
-              you left off when you return.
-            </div>
-          </details>
+            <details role="listitem">
+              <summary>Where do sessions take place?</summary>
+              <div class="faq-answer">
+                1:1 and small group sessions are held at a private training facility in
+                Ellesmere Port — exact address provided on booking. Online coaching is fully
+                remote: you train at a gym of your choice and send video check-ins via the
+                coaching app.
+              </div>
+            </details>
 
-          <details role="listitem">
-            <summary>How do I get started?</summary>
-            <div class="faq-answer">
-              Fill in the <a href="contact.html" style="color: var(--accent-orange); font-weight: 600;">contact form</a>
-              or drop an email to
-              <a href="mailto:hello@forgeperformance.co.uk" style="color: var(--accent-orange); font-weight: 600;">hello@forgeperformance.co.uk</a>.
-              Ryan will get back to you within 24 hours to arrange a free 20-minute
-              consultation — no commitment, just a conversation about what you're looking for.
-            </div>
-          </details>
+            <details role="listitem">
+              <summary>Can I pause my online coaching?</summary>
+              <div class="faq-answer">
+                Yes. You can pause your online coaching subscription for up to 4 weeks per
+                year with 7 days' notice — useful for holidays or busy periods at work.
+                Pausing stops your next billing cycle; your programme picks up exactly where
+                you left off when you return.
+              </div>
+            </details>
 
-        </div>
-      </div>
+            <details role="listitem">
+              <summary>How do I get started?</summary>
+              <div class="faq-answer">
+                Fill in the <a href="contact.html" style="color: var(--accent-orange); font-weight: 600;">contact form</a>
+                or drop an email to
+                <a href="mailto:hello@forgeperformance.co.uk" style="color: var(--accent-orange); font-weight: 600;">hello@forgeperformance.co.uk</a>.
+                Ryan will get back to you within 24 hours to arrange a free 20-minute
+                consultation — no commitment, just a conversation about what you're looking for.
+              </div>
+            </details>
+
+          </div><!-- /.faq-list -->
+        </div><!-- /.faq-layout -->
+      </div><!-- /.container -->
     </section>
 
   </main>
