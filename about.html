@@ -9,6 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script type="importmap">{"imports":{"motion":"https://cdn.jsdelivr.net/npm/motion@latest/+esm"}}</script>
+  <!-- SVG favicons scale cleanly to any tab size and are supported by
+       all current major browsers — no .ico or PNG fallback needed. -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -16,7 +19,16 @@
   <header class="site-header">
     <nav aria-label="Main navigation">
       <div class="nav-inner">
-        <a href="index.html" class="nav-logo">FORGE PERFORMANCE</a>
+        <a href="index.html" class="logo" aria-label="Forge Performance home">
+          <svg class="logo-badge" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polygon points="30,4 56,30 30,56 4,30" fill="#D4572A"/>
+            <polygon points="15,28 22,25 40,25 40,28 45,28 45,31 33,33 33,35 42,35 42,39 16,39 16,35 26,35 26,33 17,31" fill="#1A1A1A"/>
+          </svg>
+          <span class="logo-text">
+            <span class="logo-text-primary">FORGE</span>
+            <span class="logo-text-accent">PERFORMANCE</span>
+          </span>
+        </a>
         <button class="nav-toggle"
                 aria-expanded="false"
                 aria-controls="nav-links"

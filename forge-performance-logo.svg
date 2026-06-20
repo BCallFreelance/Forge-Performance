@@ -1,0 +1,10 @@
+<svg viewBox="0 0 230 60" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Forge Performance logo">
+  <title>Forge Performance</title>
+  <!-- Diamond badge: a rotated square, matching the site's deliberate sharp-corner language (no soft/rounded shapes anywhere in this brand) -->
+  <polygon points="30,4 56,30 30,56 4,30" fill="#D4572A"/>
+  <!-- Anvil silhouette cut into the badge, charcoal on orange — a literal reference to "Forge", not a generic fitness icon -->
+  <polygon points="15,28 22,25 40,25 40,28 45,28 45,31 33,33 33,35 42,35 42,39 16,39 16,35 26,35 26,33 17,31" fill="#1A1A1A"/>
+  <!-- Wordmark: two-line stack, both lines in Archivo Black (the site's display face) for brand consistency, hierarchy via size/spacing/color rather than mixing fonts -->
+  <text x="74" y="28" font-family="'Archivo Black', 'Arial Black', sans-serif" font-size="20" letter-spacing="-0.5" fill="#1A1A1A">FORGE</text>
+  <text x="74" y="46" font-family="'Archivo Black', 'Arial Black', sans-serif" font-size="12" letter-spacing="1.5" fill="#8A8A8A">PERFORMANCE</text>
+</svg>

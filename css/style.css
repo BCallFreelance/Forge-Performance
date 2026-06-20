@@ -202,18 +202,76 @@ p {
   position: relative; /* needed so .nav-links absolute child positions from here */
 }
 
-.nav-logo {
-  font-family: 'Archivo Black', sans-serif;
-  font-size: 1rem;
-  color: var(--off-white);
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  flex-shrink: 0;
+/* ---- Logo lockup: inline SVG badge + HTML text wordmark ----
+   Why the badge is SVG and the wordmark is real HTML text, rather
+   than one flat image:
+
+   The site already loads Archivo Black via Google Fonts, so the
+   logo-text spans render in the exact correct font, at full quality,
+   with zero extra assets. Text baked into an <img> or a flattened
+   SVG would need its own font-face declaration and couldn't be
+   restyled with CSS at all.
+
+   HTML text can be resized at every breakpoint (see the 480px rule
+   below), recoloured by changing a custom property, and is readable
+   by screen readers without any extra aria attributes. The badge SVG
+   is inline in the HTML so it shares the page's rendering context —
+   the browser draws it without a network request, and its colours can
+   be overridden with CSS just like any other element.
+
+   The aria-label on the <a> element ("Forge Performance home") gives
+   screen readers a single clean label for the whole lockup, because
+   the visible wordmark is split across two styled spans rather than
+   one plain text node. Without the aria-label, a screen reader would
+   announce the two spans as separate strings. ---- */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0; /* prevent logo from squishing when nav gets narrow */
 }
 
-.nav-logo:focus-visible {
+.logo:focus-visible {
   outline: 2px solid var(--accent-orange);
-  outline-offset: 3px;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.logo-badge {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0; /* badge stays square even when the parent flex container is under pressure */
+}
+
+.logo-text-primary {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 16px;
+  letter-spacing: -0.3px;
+  color: var(--off-white);
+}
+
+.logo-text-accent {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  color: var(--accent-orange);
+  margin-left: 6px; /* keeps PERFORMANCE tucked close to FORGE rather than floating */
+}
+
+/* On narrow phones the logo and hamburger button share a single row.
+   Tightening both sizes here prevents them from crowding each other. */
+@media (max-width: 480px) {
+  .logo-badge {
+    width: 28px;
+    height: 28px;
+  }
+  .logo-text-primary {
+    font-size: 14px;
+  }
+  .logo-text-accent {
+    font-size: 11px;
+  }
 }
 
 /* ---- Hamburger button — visible on mobile only ---- */

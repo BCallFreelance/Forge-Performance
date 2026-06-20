@@ -1,0 +1,6 @@
+<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+  <!-- Orange diamond: four points at N/E/S/W of the 60×60 canvas -->
+  <polygon points="30,4 56,30 30,56 4,30" fill="#D4572A"/>
+  <!-- Dark anvil/forge shape inside the diamond -->
+  <polygon points="15,28 22,25 40,25 40,28 45,28 45,31 33,33 33,35 42,35 42,39 16,39 16,35 26,35 26,33 17,31" fill="#1A1A1A"/>
+</svg>
